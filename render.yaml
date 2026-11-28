@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: direawards
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: SUBMISSIONS_CHANNEL_ID
+        sync: false
+      - key: ADMIN_ROLE_ID
+        sync: false
